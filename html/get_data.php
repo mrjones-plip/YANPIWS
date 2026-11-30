@@ -1,4 +1,7 @@
 <?php
+require_once 'moonriset.lib.php';
+require_once 'moonphase.lib.php';
+
 /**
  * get all the valid config options required to bootstrap YANPIWS
  *
@@ -19,7 +22,6 @@ function getValidConfigs(){
         'font_temp',
         'font_temp_label',
         'theme',
-        'moondata_api_URL',
         'timezone',
         // we accept these two. listing it here commented out for completeness. see getConfig() below
         // servers_*
@@ -364,10 +366,9 @@ function getCacheAge(bool $returnSeconds = false, string $type = 'weather'): int
     global $YANPIWS;
     if ($type === 'weather') {
         $file = 'forecast.cache';
-    } else {
-        $file = 'moondata.cache';
-    }
-    $forecast_cache_time =  filemtime($YANPIWS['dataPath'] . 'forecast.cache');
+    } 
+    
+    $forecast_cache_time =  filemtime($YANPIWS['dataPath'] . $file);
     if (!$returnSeconds) {
         return getHumanTime(time() - $forecast_cache_time);
     } else {
@@ -429,7 +430,7 @@ function getSunriseHtml($time)
 
 /**
  * get data from Forecast API.  will cache data and refresh it every 10 minutes
- * @param $type string of either `moon` or `weather`
+ * @param $type string of `weather`
  * @return stdClass of either results or very lightly populated error object
  */
 function fetchRemoteApiDataAndSave($type){
@@ -438,11 +439,7 @@ function fetchRemoteApiDataAndSave($type){
     $noDataFound->daily = null;
     $noDataFound->currently = null;
 
-    if ($type === 'moon') {
-        $cache = $YANPIWS['dataPath'] . 'moondata.cache';
-        $url = getMoondataUrl();
-        $timeAgo = time() - (60*60); // 60 minutes
-    } elseif ($type === 'weather') {
+    if ($type === 'weather') {
         $cache = $YANPIWS['dataPath'] . 'forecast.cache';
         $timeAgo = time() - (60*60); // 60 minutes, ~144 API calls/month
         $url = getForecastUrl();
@@ -503,18 +500,6 @@ function getForecastUrl($useTestLatLong = false){
     return $YANPIWS['forecast_api_url'] . '/forecast/' . $YANPIWS['forecast_api_token'] . '/' . $lat . ',' . $lon;
 }
 
-/**
- * Simple wrapper to concat the string for the Forecast API endpoint
- *
- * @return string of URL
- */
-function getMoondataUrl($useTestLatLong = false){
-    global $YANPIWS;
-    $date = date('Y-m-d', time());
-    extract(getLatLon($useTestLatLong));
-    $hoursOffset = ((float) date('Z')/60/60);
-    return $YANPIWS['moondata_api_URL'] . '?tz=' . $hoursOffset . '&date=' . $date . '&coords=' . $lat . ',' . $lon;
-}
 
 /**
  * /**
@@ -676,25 +661,25 @@ function get_json_inline($content, $tempID = null){
     return $fetchResults->$content;
 }
 
-function get_formatted_time($raw){
+function get_formatted_time($raw, $format = 'G:i'){
     global $YANPIWS;
 
     $dt = DateTimeImmutable::createFromFormat(
-        'G:i',
+        $format,
         $raw,
         new DateTimeZone($YANPIWS['timezone'])
     );
     return $dt->format('g:i A'); # cooked ;)
 }
-function get_formatted_date($raw){
+function get_formatted_date($raw, $format = 'G:i'){
     global $YANPIWS;
-
     $dt = DateTimeImmutable::createFromFormat(
-        'j n X',
+        $format,
         $raw,
         new DateTimeZone($YANPIWS['timezone'])
     );
-    return $dt->format('F jS'); # cooked ;)
+    print("raw:" . print_r($raw,1));
+    return $dt->format('F jS e Z'); # cooked ;)
 }
 /**
  * fetch JSON contentfor use on the main DOM to render content
@@ -707,7 +692,15 @@ function fetch_json($content, $animate = null, $tempID = null){
     global $YANPIWS;
     $time = date('g:i A', time());
     $forecast = fetchRemoteApiDataAndSave('weather');
-    $moondata = fetchRemoteApiDataAndSave('moon');
+    $moonData = new Moonriset(
+            $YANPIWS['lat'],
+            $YANPIWS['lon'], 
+            $YANPIWS['timezone']
+        ); 
+    $dtz = new DateTimeZone($YANPIWS['timezone']);
+//    print_r(new DateTime('now', $dtz));
+//    print_r($moonData);
+    $moonPhaseObj = new MoonPhase(new DateTime('now', $dtz), $dtz);
     if(isset($_GET['id'])){
         $tempID = $_GET['id'];
     }
@@ -746,56 +739,42 @@ function fetch_json($content, $animate = null, $tempID = null){
 
         case "moonrise":
         case "moonset":
-            if (isset($moondata->properties->data->moondata)){
-                if($content === 'moonset'){
-                    $search = 'Set';
-                } else {
-                    $search = 'Rise';
-                }
-                foreach ($moondata->properties->data->moondata as $moonItem){
-                    if ($moonItem->phen && $moonItem->phen === $search){
-                        $time = get_formatted_time($moonItem->time);
-                        $content = (string) $content;
-                        return json_encode(array($content => $time));
-                    }
-                }
-
+//            print_r($moonData);
+            if($content === 'moonset' && $moonData->rise["timestamp"] !== false){
+                $event_time = $moonData->set["hh_mm"];
+            } elseif ($content === 'moonrise' && $moonData->set["timestamp"] !== false) {
+                $event_time = $moonData->rise["hh_mm"];
+            } else {
+                $event_time = false;
             }
+            if ($event_time !== false){
+                $time = get_formatted_time($event_time);
+                $content = (string) $content;
+                return json_encode(array($content => $time));
+            }
+
             break;
 
         case "moonall":
-            if (isset($moondata->properties->data->moondata)){
-                $data = $moondata->properties->data;
-                foreach ($data->moondata as $moonItem){
-                    if ($moonItem->time){
-                        $moonItem->time = get_formatted_time($moonItem->time);
-                    }
-                }
+            $data = new stdClass();
+            $data->illumination = round(100*$moonPhaseObj->getIllumination(),3);
+            $data->nameenum = str_replace("_",  " ", (string)$moonPhaseObj->getPhaseNameEnum());
+            $format = 'l \t\h\e jS';
+            
+            $nextNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
+            $nextFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
+            $nextNewString = date($format, $nextNew->getTimestamp());
+            $nextFullString = date($format, $nextFull->getTimestamp());
 
-                if (isset($data->closestphase->time)){
-                    $data->closestphase->time = get_formatted_time(
-                        $data->closestphase->time
-                    );
-                    $data->closestphase->description =
-                        $data->closestphase->phase  . " " .
-                        get_formatted_date(
-                            $data->closestphase->day  . " " .
-                            $data->closestphase->month . " " .
-                            $data->closestphase->year
-                        );
-                } else {
-                    $data->closestphase->description = "";
-                }
-                unset($data->sundata);
-                return json_encode(array('moonall' => $data));
-            }
+            $data->nextnew = $nextNewString;
+            $data->nextfull = $nextFullString;
+            return json_encode(array('moonall' => $data));
+
             break;
 
         case "moonphase":
-            if (isset($forecast->daily->data[0]->moonPhase)){
-                $moonPhase = 360 - floor($forecast->daily->data[0]->moonPhase * 360);
-                return json_encode(array('moonphase' => $moonPhase));
-            }
+            $moonPhase = 360 - floor($moonPhaseObj->getPhase() * 360);
+            return json_encode(array('moonphase' => $moonPhase));
             break;
 
         case "age":

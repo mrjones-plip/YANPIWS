@@ -30,13 +30,14 @@ foreach ($YANPIWS['labels'] as $id => $label) {
 if($YANPIWS['animate'] === 'true'){
     $animateJS .= "\trefreshData('forecast', '#forecast', animateForecast);\n";
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="utf-8">
     <script src="skycons/skycons.js?<?= $YANPIWS['cache_bust'] ?>"></script>
-    <script src="js/jquery-3.5.1.min.js?<?= $YANPIWS['cache_bust']?>"></script>
+    <script src="js/jquery-3.8.0.min.js?<?= $YANPIWS['cache_bust']?>"></script>
     <script src="js/YANPIWS.js?<?= $YANPIWS['cache_bust'] ?>"></script>
     <script>const skycons = new Skycons({'color': 'white'});</script>
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
