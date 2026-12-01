@@ -186,6 +186,15 @@ input {
     margin-right: 40px;
 }
 
+.bigmoon .percent {
+    position: absolute;
+    padding-left: 25%;
+    z-index: 100;
+    color: black;
+    font-size: 35pt;
+    padding-top: 0;
+}
+
 .moontimes>span {
     float: right;
 }

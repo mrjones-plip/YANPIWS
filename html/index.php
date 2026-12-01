@@ -70,7 +70,8 @@ if($YANPIWS['animate'] === 'true'){
     </div>
 
     <span class="bigmoon">
-        <span class="moonphase">
+        <span class="moonphase">        
+            <div class="percent">0%</div>
             <span class="light hemisphere"></span>
             <span class="dark hemisphere"></span>
             <span class="divider"></span>
@@ -141,16 +142,11 @@ if($YANPIWS['animate'] === 'true'){
         refreshData('last_ajax',    '#last_ajax');
         <?php  print($refreshTempJS) ?>
         setClockSize(clockState, <?= $YANPIWS['font_time_date_wind']?>);
-        // todo - make get_json_inline dynamic
-        setMoonRotation('<?= get_json_inline('moonphase') ?>', '.moontimes .moonphase ');
-        setMoonRotation('<?= get_json_inline('moonphase') ?>', '.bigmoon .moonphase ');
         setMoonExtra();
     }
-    <?php  print($animateJS) ?>
+    <?php  print($animateJS) ?>    
+    refreshAll();
     setInterval ( refreshAll, 60000 );
-    setMoonRotation('<?= get_json_inline('moonphase') ?>', '.moontimes .moonphase ');
-    setMoonRotation('<?= get_json_inline('moonphase') ?>', '.bigmoon .moonphase ');
-    setMoonExtra();
 </script>
 </body>
 </html>

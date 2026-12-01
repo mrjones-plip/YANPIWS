@@ -739,15 +739,9 @@ function fetch_json($content, $animate = null, $tempID = null){
 
         case "moonrise":
         case "moonset":
-//            print_r($moonData);
-            if($content === 'moonset' && $moonData->rise["timestamp"] !== false){
-                $event_time = $moonData->set["hh_mm"];
-            } elseif ($content === 'moonrise' && $moonData->set["timestamp"] !== false) {
-                $event_time = $moonData->rise["hh_mm"];
-            } else {
-                $event_time = false;
-            }
-            if ($event_time !== false){
+            $riseSet = str_replace("moon", "", $content);
+            $event_time = trim($moonData->$riseSet["hh_mm"]);
+            if ($event_time !== ""){
                 $time = get_formatted_time($event_time);
                 $content = (string) $content;
                 return json_encode(array($content => $time));
@@ -757,25 +751,29 @@ function fetch_json($content, $animate = null, $tempID = null){
 
         case "moonall":
             $data = new stdClass();
-            $data->illumination = round(100*$moonPhaseObj->getIllumination(),3);
-            $data->nameenum = str_replace("_",  " ", (string)$moonPhaseObj->getPhaseNameEnum());
-            $format = 'l \t\h\e jS';
+            
+            $phaseString = $moonPhaseObj->getPhaseNameEnum()->value;
+            $phaseString = str_replace("_",  " ", $phaseString);
+            $phaseString = ucfirst($phaseString);
+            
+            $moonPhase = 360 - floor($moonPhaseObj->getPhase() * 360);
             
             $nextNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
             $nextFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
-            $nextNewString = date($format, $nextNew->getTimestamp());
-            $nextFullString = date($format, $nextFull->getTimestamp());
-
-            $data->nextnew = $nextNewString;
-            $data->nextfull = $nextFullString;
+            
+            $format = 'l, M jS';
+            
+            $data->nextnew = date($format, $nextNew->getTimestamp());
+            $data->nextfull = date($format, $nextFull->getTimestamp());
+            $data->illumination = round(100*$moonPhaseObj->getIllumination(),1);
+            $data->nextphase = $phaseString;
+            $data->earthdistance = number_format($moonPhaseObj->getDistance(),0,",");
+            $data->sundistance = number_format($moonPhaseObj->getSunDistance(),0,",");
+            $data->age = round($moonPhaseObj->getAge(),1);
+            $data->enum = $moonPhaseObj->getPhaseNameEnum();
+            $data->phase = $moonPhase;
             return json_encode(array('moonall' => $data));
 
-            break;
-
-        case "moonphase":
-            $moonPhase = 360 - floor($moonPhaseObj->getPhase() * 360);
-            return json_encode(array('moonphase' => $moonPhase));
-            break;
 
         case "age":
             $maxTempAge = 0;
