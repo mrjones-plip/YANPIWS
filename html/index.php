@@ -109,6 +109,7 @@ if($YANPIWS['animate'] === 'true'){
 <span id="last_ajax"></span>
 <script>
     let clockState = 'small';
+    let moonInterval;
     $( "#datetime" ).click(function() {
         $('.big_clock_hide').toggle();
         if (clockState === 'small'){
@@ -122,11 +123,15 @@ if($YANPIWS['animate'] === 'true'){
         $('.big_clock_hide').toggle();
         $('#datetimewind').toggle();
         $(".bigmoon").toggle();
+        moonInterval = setInterval(() => {
+            setMoonExtra()
+        }, 500); 
     });
     $( ".bigmoon" ).click(function() {
         $('.big_clock_hide').toggle();
         $('#datetimewind').toggle();
         $(".bigmoon").toggle();
+        clearInterval(moonInterval);
     });
     function refreshAll() {
         //          Endpoint        DOM Location    callback

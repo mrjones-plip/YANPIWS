@@ -188,10 +188,10 @@ input {
 
 .bigmoon .percent {
     position: absolute;
-    padding-left: 25%;
+    padding-left: 8%;
     z-index: 100;
     color: black;
-    font-size: 35pt;
+    font-size: 25pt;
     padding-top: 0;
 }
 

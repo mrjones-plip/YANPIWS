@@ -761,19 +761,21 @@ function fetch_json($content, $animate = null, $tempID = null){
             $nextNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
             $nextFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
             
+            $lumen = $moonPhaseObj->getIllumination();
+            $earthdist = number_format($moonPhaseObj->getDistance(), 2);
+            $sundist = number_format($moonPhaseObj->getSunDistance(), 2);
             $format = 'l, M jS';
             
             $data->nextnew = date($format, $nextNew->getTimestamp());
             $data->nextfull = date($format, $nextFull->getTimestamp());
-            $data->illumination = round(100*$moonPhaseObj->getIllumination(),1);
+            $data->illumination = str_pad(round(100 * $lumen, 4), 7, "0");
             $data->nextphase = $phaseString;
-            $data->earthdistance = number_format($moonPhaseObj->getDistance(),0,",");
-            $data->sundistance = number_format($moonPhaseObj->getSunDistance(),0,",");
+            $data->earthdistance = $earthdist;
+            $data->sundistance = $sundist;
             $data->age = round($moonPhaseObj->getAge(),1);
             $data->enum = $moonPhaseObj->getPhaseNameEnum();
             $data->phase = $moonPhase;
             return json_encode(array('moonall' => $data));
-
 
         case "age":
             $maxTempAge = 0;
