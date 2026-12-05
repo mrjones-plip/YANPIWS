@@ -1,7 +1,5 @@
 <?php
 
-require_once 'moonphase.lib-names.php';
-
 /**
  * Solaris PHP Moon Phase. Calculate the phases of the Moon in PHP.
  * Adapted for PHP from Moontool for Windows (http://www.fourmilab.ch/moontoolw).
@@ -13,9 +11,12 @@ require_once 'moonphase.lib-names.php';
  * @license MIT
  */
 
+namespace Solaris;
 
+use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
 
-#[AllowDynamicProperties]
 /**
  * Calculates the phases of the Moon for a given point in time.
  *
@@ -94,15 +95,13 @@ class MoonPhase
      *
      * @param DateTimeInterface|null $date The point in time to calculate the moon phase for. If omitted, the current time is used.
      */
-    public function __construct(?DateTimeInterface $date = null, $dateTimeZone = null)
+    public function __construct(?DateTimeInterface $date = null)
     {
-
-        $this->dateTimeZone = $dateTimeZone;
         $date = $date instanceof DateTimeInterface
             ? $date->getTimestamp()
             : time()
         ;
-     
+
         $this->timestamp = $date;
 
         // Astronomical constants. 1980 January 0.0
@@ -660,16 +659,9 @@ class MoonPhase
         if (null === $timestamp) {
             throw new Exception(sprintf('No phase data available for %s.', $phase->value));
         }
-//print_r(new DateTimeZone('UTC'));
-//        $dateTime2 = DateTimeImmutable::createFromFormat('U.u', sprintf('%.6f', $timestamp), new DateTimeZone('UTC'));
-        $dateTime = DateTimeImmutable::createFromFormat('U.u', sprintf('%.6f', $timestamp), $this->dateTimeZone);
 
-//print_r('foooooo: ');
-//print_r( $dateTime);
-////print_r( $dateTime2);
-//print_r( $this->dateTimeZone);
-////print_r( new DateTimeZone('UTC'));
-//die('gaaar');
+        $dateTime = DateTimeImmutable::createFromFormat('U.u', sprintf('%.6f', $timestamp), new DateTimeZone('UTC'));
+
         if (false === $dateTime) {
             throw new Exception(sprintf('Could not convert timestamp %f to a date.', $timestamp));
         }

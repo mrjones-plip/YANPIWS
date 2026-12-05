@@ -1,6 +1,8 @@
 <?php
-require_once 'moonriset.lib.php';
-require_once 'moonphase.lib.php';
+
+require_once 'vendor/autoload.php';
+use JiriJozif\Moonriset\Moonriset; 
+use Solaris\MoonPhase;
 
 /**
  * get all the valid config options required to bootstrap YANPIWS
@@ -698,8 +700,6 @@ function fetch_json($content, $animate = null, $tempID = null){
             $YANPIWS['timezone']
         ); 
     $dtz = new DateTimeZone($YANPIWS['timezone']);
-//    print_r(new DateTime('now', $dtz));
-//    print_r($moonData);
     $moonPhaseObj = new MoonPhase(new DateTime('now', $dtz), $dtz);
     if(isset($_GET['id'])){
         $tempID = $_GET['id'];
@@ -752,9 +752,9 @@ function fetch_json($content, $animate = null, $tempID = null){
         case "moonall":
             $data = new stdClass();
             
-            $phaseString = $moonPhaseObj->getPhaseNameEnum()->value;
-            $phaseString = str_replace("_",  " ", $phaseString);
-            $phaseString = ucfirst($phaseString);
+            $phaseStringTemp1 = $moonPhaseObj->getPhaseNameEnum()->value;
+            $phaseStringTemp2 = str_replace("_",  " ", $phaseStringTemp1);
+            $phaseString = ucfirst($phaseStringTemp2);
             
             $moonPhase = 360 - floor($moonPhaseObj->getPhase() * 360);
             
@@ -772,7 +772,6 @@ function fetch_json($content, $animate = null, $tempID = null){
             $data->nextphase = $phaseString;
             $data->earthdistance = $earthdist;
             $data->sundistance = $sundist;
-            $data->age = round($moonPhaseObj->getAge(),1);
             $data->enum = $moonPhaseObj->getPhaseNameEnum();
             $data->phase = $moonPhase;
             return json_encode(array('moonall' => $data));

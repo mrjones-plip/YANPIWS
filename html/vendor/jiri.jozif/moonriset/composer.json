@@ -1,0 +1,36 @@
+{
+    "name": "jiri.jozif/moonriset",
+    "description": "PHP library for calculating moonrise and moonset",
+    "type": "library",
+    "keywords": [
+        "astronomy",
+        "moon",
+        "rise",
+        "set",
+        "transit"
+    ],
+    "license": "MIT",
+    "version": "1.0.3",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "JiriJozif\\Moonriset\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Jiří Jozíf",
+            "email": "jiri.jozif@gmail.com"
+        }
+    ],
+    "require-dev": {
+        "phpunit/phpunit": "^12.0"
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit tests"
+    }
+}

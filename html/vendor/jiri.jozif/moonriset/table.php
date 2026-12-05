@@ -40,32 +40,9 @@ div#help {
 </head>
 <body>
 <?php
-require_once('moonriset.lib.php');
+require 'vendor/autoload.php';
 
-//# you need help! https://duckduckgo.com/?q=what's+my+lat+long+finder
-//lat,35.999
-//lon,-115.1047
-//$foo = new Moonriset(
-$mrs = new Moonriset(35.999, -115.1047, "America/Tijuana"); //Royal Observatory, Greenwich
-//print_r($mrs);
-echo "Moon today ";
-if ($mrs->rise["timestamp"] === false) {
-    echo "not rising";
-}
-else {
-    echo "rises at {$mrs->rise["hh_mm"]}";
-}
-
-echo " and ";
-
-if ($mrs->set["timestamp"] === false) {
-    echo "not setting";
-}
-else {
-    echo "sets at {$mrs->set["hh_mm"]}";
-}
-
-
+use JiriJozif\Moonriset\Moonriset;
 
 $year = intval($_GET["year"] ?? date("Y"));
 $lat = floatval($_GET["lat"] ?? 51.5);
@@ -131,3 +108,6 @@ for ($day = 1; $day <= 31; $day++) {
 echo "</tbody>";
 echo "</table>\n";
 echo "<div id='help'>'**:**' = Moon continuously above horizon, '--:--' = Moon continuously below horizon</div>";
+?>
+</body>
+</html>

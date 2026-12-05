@@ -9,6 +9,7 @@
  */
 declare(strict_types = 1);
 
+namespace JiriJozif\Moonriset;
 
 class Moonriset
 {

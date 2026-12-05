@@ -12,6 +12,8 @@ declare(strict_types=1);
  * @license MIT
  */
 
+namespace Solaris;
+
 /**
  * Represents the phases of the Moon.
  *
