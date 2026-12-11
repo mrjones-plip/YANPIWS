@@ -132,14 +132,15 @@ of creating your own config file.  Here we see ID 231:
    sudo chown -R pi:www-data ./YANPIWS/data .
    sudo chmod -R 775 ./YANPIWS/data
    sudo cp ./YANPIWS/scripts/010-yanpiws.conf /etc/apache2/sites-available
+   mv YANPIWS /var/www/
    a2dissite 000-default.conf
    a2ensite 010-yanpiws.conf
    apache2ctl restart
    ``` 
-1. Edit your newly created `config.csv` to have the correct values.  Specifically:
-   * your latitude (`lat`), longitude (`lon`) and labels which you got in the step above running `rtl_433`. 
-   * you'll need to sign up for an API key on [Pirate Weather](https://pirateweather.net/) and put that in for the `forecast_api` value  
-   * If you want static icons instead of animated ones, set 'animate' to `false` instead of `true` 
+1. Edit your newly created `config.csv` (now located in `/var/www/YANPIWS`) to have the correct values.  Specifically:
+   * Update latitude (`lat`), longitude (`lon`) and labels which you got in the step above running `rtl_433`. 
+   * Your API key from [Pirate Weather](https://pirateweather.net/) in the `forecast_api` value  
+   * Your time zone in the `timezone` field. Be sure to use a valid string from [the list](https://www.php.net/manual/en/timezones.php)!
 1. Run these commands to copy the `kiosk.sh` script into systemd and enable the service. This 
 will  to auto start Chromium in kiosk mode on the Pi's web server every time you boot:
 
