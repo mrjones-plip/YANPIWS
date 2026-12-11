@@ -7,10 +7,16 @@ showing local time and weather:
 ![](./images/YANPIWS.gif)
 
 <details>
-  <summary>Moon Details</summary>
-
-    ![](./images/moon.gif)
-
+    <summary>Moon Details</summary>
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/moon.gif?" />
+</details>
+<details>
+    <summary>Temp Graph</summary>
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/temp.graph.png?" />
+</details>
+<details>
+    <summary>Large Clock</summary>
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/big.clock.png?" />
 </details>
 
 ## Overview
