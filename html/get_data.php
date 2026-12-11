@@ -4,6 +4,9 @@ require_once 'vendor/autoload.php';
 use JiriJozif\Moonriset\Moonriset; 
 use Solaris\MoonPhase;
 
+// thanks https://stackoverflow.com/a/59299425 !
+ini_set("pcre.jit",0);
+
 /**
  * get all the valid config options required to bootstrap YANPIWS
  *
@@ -167,9 +170,12 @@ function configIsValid($validateApi = false)
         $valid['reason'] .= 'Font size for temp label is invalid. ';
     }
 
-    if (!isset($YANPIWS['dataPath']) || !is_writable($YANPIWS['dataPath'])){
+    if (!isset($YANPIWS['dataPath']) ){
         $valid['valid'] = false;
-        $valid['reason'] .= 'DataPath does not exist or is not writable. ';
+        $valid['reason'] .= 'DataPath is not set in config.csv';
+    } elseif (!is_writable($YANPIWS['dataPath'])){
+        $valid['valid'] = false;
+        $valid['reason'] .= 'DataPath is not writable: ' . $YANPIWS['dataPath'];
     } elseif (sizeof(getTodaysData()) === 0) {
         $valid['valid'] = false;
         $valid['reason'] .= 'Failed to get data for today. Check DataPath for valid data.';

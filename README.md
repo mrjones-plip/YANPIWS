@@ -124,71 +124,22 @@ of creating your own config file.  Here we see ID 231:
     ```
    If you get an error `usb_open error -3` or `usb_claim_interface error -6`, unplug and 
    replug the USB dongle, that should fix it.
-1. Clone this repo, symlink `html` into `www` and create your own `config.csv`:
+1. Clone this repo, move it into `/var/www`, swap out the default apache site and create your own `config.csv`:
    ```
    cd
    git clone https://github.com/Ths2-9Y-LqJt6/YANPIWS.git 
-   cd YANPIWS
-   cp config.dist.csv config.csv
-   sudo rm -rf /var/www/html
-   sudo ln -s /home/pi/YANPIWS/html /var/www/html
-   sudo chown -R pi:www-data data
-   sudo chmod -R 775 data
+   cp YANPIWS/config.dist.csv YANPIWS/config.csv
+   sudo chown -R pi:www-data ./YANPIWS/data .
+   sudo chmod -R 775 ./YANPIWS/data
+   sudo cp ./YANPIWS/scripts/010-yanpiws.conf /etc/apache2/sites-available
+   a2dissite 000-default.conf
+   a2ensite 010-yanpiws.conf
+   apache2ctl restart
    ``` 
-1. Edit your newly created `config.csv` to have the correct values. 
-Specifically, your latitude (`lat`),
-longitude (`lon`) and labels which you 
-got in the step above running `rtl_433`. As well, you'll need to sign up for an API key
-on [Dark Sky](https://darksky.net/dev/register) or [Pirate Weather](pirateweather.net/) and put that in for the `forecast_api` value below. 
-If you want static icons instead of
-animated ones, set 'animate' to `false` instead of `true` like below. Here's a sample:
-    ```
-    # edit these two to be your location.  Use one of these if
-    # you need help! https://duckduckgo.com/?q=what's+my+lat+long+finder
-    lat,31.775554
-    lon,-81.822436
-    
-    # check https://www.php.net/manual/en/timezones.php for available timezones
-    timezone,America/Los_Angeles
-    
-    # set your forecast API token from either Dark Sky or Pirate Weather
-    forecast_api_token,aabbccddeeffgghhiijj112233445566
-    
-    # set your provider for forecasts (must end in an:
-    #   pirate weather: https://api.pirateweather.net
-    #   dark sky: https://api.darksky.net
-    forecast_api_url,https://api.pirateweather.net
-    
-    # should we show animated icons for forecast? should be "true" or "false"
-    animate,true
-    
-    # label ID map to human name. Format is "labels_" + ID + "," + NAME
-    labels_211,In
-    labels_109,Out
-    
-    # How many temperatures to show on the screen (tested with 1, 2 or 3 - watch out if you do more!)
-    temp_count,2
-    
-    # CSS font sizes
-    font_time_date_wind,35
-    font_temp,50
-    font_temp_label,25
-    
-    # set dark or light theme. if unset or unrecognized, defaults to dark
-    theme,dark
-    
-    # likely this won't need to change if you're following default install instructions.
-    dataPath,/home/pi/YANPIWS/data/
-    
-    # there's only one of these, so likely this won't change
-    moondata_api_URL,https://aa.usno.navy.mil/api/rstt/oneday
-    
-    # unless you're deploying a lot of nodes reporting back to a central server, don't touch these ;)
-    # api_password very likely should match servers_0_password unless, again, you know what you're doing ;)
-    api_password,boxcar-spinning-problem-rockslide-scored
-    servers_0_url,http://127.0.0.1
-    servers_0_password,boxcar-spinning-problem-rockslide-scored
-    ```
+1. Edit your newly created `config.csv` to have the correct values.  Specifically:
+   * your latitude (`lat`), longitude (`lon`) and labels which you got in the step above running `rtl_433`. 
+   * you'll need to sign up for an API key on [Pirate Weather](https://pirateweather.net/) and put that in for the `forecast_api` value  
+   * If you want static icons instead of animated ones, set 'animate' to `false` instead of `true` 
 1. Run these commands to copy the `kiosk.sh` script into systemd and enable the service. This 
 will  to auto start Chromium in kiosk mode on the Pi's web server every time you boot:
 
@@ -204,7 +155,7 @@ will  to auto start Chromium in kiosk mode on the Pi's web server every time you
 1. [Add a cronjob](https://www.raspberrypi.org/documentation/linux/usage/cron.md) 
 for the Pi user to run every 5 minutes to ensure temperature collection is happening:
     ```
-    */5 * * * * /home/pi/YANPIWS/scripts/start.sh >> /home/pi/YANPIWS/data/cron.log
+    */5 * * * * /var/www/YANPIWS/scripts/start.sh >> /var/www/YANPIWS/data/cron.log
 
     ```
     This step will need some improvement as the ``rtl_433`` process can die and your temps will stop
@@ -225,14 +176,14 @@ you'll need to:
 1. Ensure that your BME280 sensor is attached correctly. 
  [Raspberry Pi Spy](https://www.raspberrypi-spy.co.uk/2016/07/using-bme280-i2c-temperature-pressure-sensor-in-python/) 
 provided [this great schematic](./images/BME280-Module-Setup.png).
-1. Assuming you installed in `/home/pi/YANPIWS/`, run `python /home/pi/YANPIWS/scripts/bme280.py` and 
+1. Assuming you installed in `/var/www/YANPIWS/`, run `python /var/www/YANPIWS/scripts/bme280.py` and 
 ensure you see good data.  This looks like this for me:
     ```bash
     {"time" : "2019-09-05 14:05:00", "model" : "BMP280", "id" : 96, "temperature_F" : 80.456, "humidity" : 40.54}
     ```
 1. If that all looks good, as the `pi` user, set up a cron job to run once a minute and generate the stats:
     ```bash
-    */1 * * * * cd /home/pi/YANPIWS/html/php;/usr/bin/python /home/pi/YANPIWS/scripts/bme280.py | /usr/bin/php -f read_and_post.php
+    */1 * * * * cd /var/www/YANPIWS/html/php;/usr/bin/python /var/www/YANPIWS/scripts/bme280.py | /usr/bin/php -f read_and_post.php
     ``` 
    
 ### Multiple Sensor Nodes
