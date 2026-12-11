@@ -2,7 +2,14 @@
 Yet Another Pi Weather Station (YANPIWS) - My explorations in getting a Rasberry Pi 
 showing local time and weather:
 
+## Screenshots
+
 ![](./images/YANPIWS.gif)
+
+<details>
+  <summary>* Moon Details</summary>
+  ![](./images/moon.gif)
+</details>
 
 ## Overview
 
