@@ -7,8 +7,10 @@ showing local time and weather:
 ![](./images/YANPIWS.gif)
 
 <details>
-  <summary>* Moon Details</summary>
-  ![](./images/moon.gif)
+  <summary>Moon Details</summary>
+
+![](./images/moon.gif)
+
 </details>
 
 ## Overview
