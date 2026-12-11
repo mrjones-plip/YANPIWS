@@ -8,9 +8,7 @@ showing local time and weather:
 
 <details>
   <summary>Moon Details</summary>
-
-![](./images/moon.gif)
-
+  <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/moon.gif" />
 </details>
 
 ## Overview
