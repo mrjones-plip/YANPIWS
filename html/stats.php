@@ -16,7 +16,6 @@ if (isset($_SERVER['SERVER_ADDR'])) {
 }
 
 $cachetime= getCacheAge();
-$cacheMoontime= getCacheAge(false,'moon');
 ?>
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
@@ -31,11 +30,9 @@ $cacheMoontime= getCacheAge(false,'moon');
             <a href="/" class="homeLink"><-  Weather</a>
         </p>
         <a href="https://github.com/mrjones-plip/YANPIWS">YANPIWS <?php print $YANPIWS['release'] ?></a> - Released Jan 21, 2026<br />
-        Powered by  <a href="http://pirateweather.net/en/latest/#introduction/">Pirate Weather</a> & 
-        <a href="https://aa.usno.navy.mil/about/mission">Astronomical Applications Dept, U.S. Naval Observatory</a><br />
+        Powered by  <a href="http://pirateweather.net/en/latest/#introduction/">Pirate Weather</a> <br />
         <?php echo $currentTempHtml ?>
         Forecast Cache Age: <?php echo $cachetime ?><br/>
-        Mooncast Cache Age: <?php echo $cacheMoontime ?><br/>
         IP: <?php echo $address ?>
     </div>
 </div>

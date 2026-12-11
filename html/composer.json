@@ -1,0 +1,6 @@
+{
+    "require": {
+        "jiri.jozif/moonriset": "^1.0",
+        "solaris/php-moon-phase": "^3.4"
+    }
+}

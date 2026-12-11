@@ -6,3 +6,8 @@ datadarksky.cache
 forecast.cache
 nbproject
 .project
+html/pics/*jpg
+html/pics/*png
+html/pics/*jpeg
+html/dashboard
+html/member_fobbing
