@@ -145,7 +145,7 @@ of creating your own config file.  Here we see ID 231:
 will  to auto start Chromium in kiosk mode on the Pi's web server every time you boot:
 
    ```
-   cd ~pi/YANPIWS
+   cd /var/www/YANPIWS
    sudo cp scripts/kiosk.service /lib/systemd/system/kiosk.service
    sudo systemctl daemon-reload
    sudo systemctl start kiosk.service
