@@ -29,7 +29,7 @@ $cachetime= getCacheAge();
         <p>
             <a href="/" class="homeLink"><-  Weather</a>
         </p>
-        <a href="https://github.com/mrjones-plip/YANPIWS">YANPIWS <?php print $YANPIWS['release'] ?></a> - Released Jan 21, 2026<br />
+        <a href="https://github.com/mrjones-plip/YANPIWS">YANPIWS <?php print $YANPIWS['release'] ?></a> - Released Dec 13, 2026<br />
         Powered by  <a href="http://pirateweather.net/en/latest/#introduction/">Pirate Weather</a> <br />
         <?php echo $currentTempHtml ?>
         Forecast Cache Age: <?php echo $cachetime ?><br/>
