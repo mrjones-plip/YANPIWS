@@ -1,6 +1,5 @@
 # YANPIWS
-Yet Another Pi Weather Station (YANPIWS) - My explorations in getting a Rasberry Pi 
-showing local time and weather:
+Yet Another Pi Weather Station (YANPIWS) - My explorations in getting a Raspberry Pi showing local time and weather:
 
 ## Screenshots
 
@@ -275,6 +274,12 @@ IP address of your server:
 
 * `http://IP_ADDRESS/parse_and_save.php`
 
+### Photo frame features
+
+As of `0.14.0`, YANPIWS now has an additional feature of [showing photos along with the weather](https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/weather-picture.small.png).  To use the feature, put photos in the `./pics/` directory on the server and point your browser to `http://IP_ADDRESS/weather-picture.php`.  This feature was created with a specific display in mind ([Waveshare's 12" touch display](https://www.waveshare.com/12.3-dsi-touch-a.htm)), so if your display isn't 720 × 1920 pixel resolution, things might not fit too well :/
+
+If you're trying to use this feature and the picture isn't fitting well, please let me know! I think it would be pretty easy to add some variables in the `config.csv` file to make this compatible with more displays.
+
 ## Development
 
 Check out this repo, `cd` into the `html` directory and start a web server:
@@ -324,6 +329,11 @@ Use your IDE of choice to edit and point your browser at ``localhost:8000``
 PRs and Issues welcome!
 
 ## Version History
+* 0.14.0 - Dec 13 2026
+  * adds a feature to show pictures from the `./data/pics` directory. closes #124 
+  * removes external dependency on moon API provider, uses local library(ies) instead. closes #128
+  * moves default location of apache accessible `html` directory from `/home/pi` to `/var/www` to defend against breakage in ubuntu 26 + apache (thx [geeky ramblings](https://www.geekyramblings.net/2026/10/22/apache2-read-only-file-system-after-ubuntu-upgrade/)!).   closes  #129
+  * moves the sun rise and set times from API call data stored from the JSON in forecast cache to use native PHP functions.  closes  #130
 * 0.13.1 - Jan 21 2026
   * Fix Graph per #122 
 * 0.13.0 - Jun 4, 2025
