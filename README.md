@@ -7,7 +7,7 @@ Yet Another Pi Weather Station (YANPIWS) - My explorations in getting a Raspberr
 
 <details>
     <summary>Moon Details</summary>
-    <img src="https://raw.githubusercontent.commrjones-plip/YANPIWS/refs/heads/main/images/moon.gif?" />
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/main/images/moon.gif?" />
 </details>
 <details>
     <summary>Temp Graph</summary>
@@ -19,7 +19,7 @@ Yet Another Pi Weather Station (YANPIWS) - My explorations in getting a Raspberr
 </details>
 <details>
     <summary>Weather and Picture</summary>
-    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/main/images/weather-picture.small.png?" />
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/main/images/weather-picture-small.png?" />
 </details>
 
 ## Overview
