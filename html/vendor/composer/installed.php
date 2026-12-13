@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'name' => '__root__',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'b2ec1fe38167f69e0acf57d572036cbe37ef3186',
+        'type' => 'library',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => true,
+    ),
+    'versions' => array(
+        '__root__' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'b2ec1fe38167f69e0acf57d572036cbe37ef3186',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'jiri.jozif/moonriset' => array(
+            'pretty_version' => '1.0.3',
+            'version' => '1.0.3.0',
+            'reference' => 'a757065ea7d4030357fe93d928160a6ec173cdf8',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../jiri.jozif/moonriset',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'solaris/php-moon-phase' => array(
+            'pretty_version' => 'v3.4.0',
+            'version' => '3.4.0.0',
+            'reference' => '0e99cec5b6c46040c7a27361dce51dcdb3e7c44d',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../solaris/php-moon-phase',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+    ),
+);

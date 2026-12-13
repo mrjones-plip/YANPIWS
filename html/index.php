@@ -30,13 +30,14 @@ foreach ($YANPIWS['labels'] as $id => $label) {
 if($YANPIWS['animate'] === 'true'){
     $animateJS .= "\trefreshData('forecast', '#forecast', animateForecast);\n";
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="utf-8">
     <script src="skycons/skycons.js?<?= $YANPIWS['cache_bust'] ?>"></script>
-    <script src="js/jquery-3.5.1.min.js?<?= $YANPIWS['cache_bust']?>"></script>
+    <script src="js/jquery-3.8.0.min.js?<?= $YANPIWS['cache_bust']?>"></script>
     <script src="js/YANPIWS.js?<?= $YANPIWS['cache_bust'] ?>"></script>
     <script>const skycons = new Skycons({'color': 'white'});</script>
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
@@ -69,7 +70,8 @@ if($YANPIWS['animate'] === 'true'){
     </div>
 
     <span class="bigmoon">
-        <span class="moonphase">
+        <span class="moonphase">        
+            <div class="percent">0%</div>
             <span class="light hemisphere"></span>
             <span class="dark hemisphere"></span>
             <span class="divider"></span>
@@ -107,6 +109,7 @@ if($YANPIWS['animate'] === 'true'){
 <span id="last_ajax"></span>
 <script>
     let clockState = 'small';
+    let moonInterval;
     $( "#datetime" ).click(function() {
         $('.big_clock_hide').toggle();
         if (clockState === 'small'){
@@ -120,11 +123,15 @@ if($YANPIWS['animate'] === 'true'){
         $('.big_clock_hide').toggle();
         $('#datetimewind').toggle();
         $(".bigmoon").toggle();
+        moonInterval = setInterval(() => {
+            setMoonExtra()
+        }, 500); 
     });
     $( ".bigmoon" ).click(function() {
         $('.big_clock_hide').toggle();
         $('#datetimewind').toggle();
         $(".bigmoon").toggle();
+        clearInterval(moonInterval);
     });
     function refreshAll() {
         //          Endpoint        DOM Location    callback
@@ -140,16 +147,11 @@ if($YANPIWS['animate'] === 'true'){
         refreshData('last_ajax',    '#last_ajax');
         <?php  print($refreshTempJS) ?>
         setClockSize(clockState, <?= $YANPIWS['font_time_date_wind']?>);
-        // todo - make get_json_inline dynamic
-        setMoonRotation('<?= get_json_inline('moonphase') ?>', '.moontimes .moonphase ');
-        setMoonRotation('<?= get_json_inline('moonphase') ?>', '.bigmoon .moonphase ');
         setMoonExtra();
     }
-    <?php  print($animateJS) ?>
+    <?php  print($animateJS) ?>    
+    refreshAll();
     setInterval ( refreshAll, 60000 );
-    setMoonRotation('<?= get_json_inline('moonphase') ?>', '.moontimes .moonphase ');
-    setMoonRotation('<?= get_json_inline('moonphase') ?>', '.bigmoon .moonphase ');
-    setMoonExtra();
 </script>
 </body>
 </html>

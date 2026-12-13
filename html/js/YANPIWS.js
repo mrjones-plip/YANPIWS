@@ -65,9 +65,15 @@ function setMoonExtra() {
     $.getJSON( './ajax.php?content=moonall', function( json ) {
         const data = json['moonall'];
         $('#moonall').html(
-            "Current: " + data.curphase + " " + data.fracillum + " <br/>" +
-            "Closest: " + data.closestphase.description
+            "Phase: " + data.nextphase + " <br/>" +
+            "To Earth: " + data.earthdistance + " km <br/>" +
+            "To Sun: " + data.sundistance + " km <br/>" +
+            "New: " + data.nextnew + " <br/>" +
+            "Full: " + data.nextfull + " <br/>" 
         );
+        setMoonRotation(data.phase, '.moontimes .moonphase ');
+        setMoonRotation(data.phase, '.bigmoon .moonphase ');
+        $(".bigmoon .percent").html(data.illumination + "%");
     });
 }
 
