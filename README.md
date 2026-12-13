@@ -276,7 +276,7 @@ IP address of your server:
 
 ### Photo frame features
 
-As of `0.14.0`, YANPIWS now has an additional feature of [showing photos along with the weather](https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/weather-picture.small.png).  To use the feature, put photos in the `./pics/` directory on the server and point your browser to `http://IP_ADDRESS/weather-picture.php`.  This feature was created with a specific display in mind ([Waveshare's 12" touch display](https://www.waveshare.com/12.3-dsi-touch-a.htm)), so if your display isn't 720 × 1920 pixel resolution, things might not fit too well :/
+As of `0.14.0`, YANPIWS now has an additional feature of [showing photos along with the weather](https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/main/images/weather-picture-small.png).  To use the feature, put photos in the `./pics/` directory on the server and point your browser to `http://IP_ADDRESS/weather-picture.php`.  This feature was created with a specific display in mind ([Waveshare's 12" touch display](https://www.waveshare.com/12.3-dsi-touch-a.htm)), so if your display isn't 720 × 1920 pixel resolution, things might not fit too well :/
 
 If you're trying to use this feature and the picture isn't fitting well, please let me know! I think it would be pretty easy to add some variables in the `config.csv` file to make this compatible with more displays.
 
