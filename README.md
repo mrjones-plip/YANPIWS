@@ -88,21 +88,18 @@ to your Pi and it's
  be sure your [timezone is correct](https://www.raspberrypi.org/documentation/configuration/raspi-config.md)!
  I recommend using a normal monitor for the install instead of the 5". It's easier this way. 
  
-Speaking of monitors - this install also assumes you have your 5" display (or 3.5" if you 
-went that way (or what ever display you want!)) already working. 
+Speaking of monitors - this install also assumes you have your 5" display (or 3.5" if you went that way (or what ever display you want!)) already working. 
  
-These steps also assume you're using the SDR dongle and wireless temp sensors.  See below for
-BME280 sensors.
+These steps also assume you're using the SDR dongle and wireless temp sensors.  See below for BME280 sensors.
  
-All steps are done as the *Pi User* - be sure you've changed this user's password
-from "raspberry" ;)
+All steps are done as the *Pi User* - be sure you've changed this user's password from `raspberry` ;)
 
 1. Ensure your Pi is current;
     ```
     sudo apt update&& sudo apt dist-upgrade
     ```
 1. Install rtl, git, apache, php, chrome and chrome utils for doing 
-full screen (some of which may be installed already):
+full screen (some of which may be installed already). **Note - as of YANPIWS `0.14.0`, php 8.2 or later is required**:
 
    ```
    sudo apt-get install -y curl git chromium-browser apache2 php php-curl php-xml unclutter sed rtl-433
