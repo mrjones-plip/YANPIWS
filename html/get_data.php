@@ -707,6 +707,11 @@ function fetch_json($content, $animate = null, $tempID = null){
         ); 
     $dtz = new DateTimeZone($YANPIWS['timezone']);
     $moonPhaseObj = new MoonPhase(new DateTime('now', $dtz), $dtz);
+    $sunData = date_sun_info(
+            time(), 
+            $YANPIWS['lat'],
+            $YANPIWS['lon'], 
+        );
     if(isset($_GET['id'])){
         $tempID = $_GET['id'];
     }
@@ -730,23 +735,16 @@ function fetch_json($content, $animate = null, $tempID = null){
             break;
 
         case "sunset":
-            if (isset($forecast->daily->data[0]->sunsetTime)){
-                $time = date('g:i A', $forecast->daily->data[0]->sunsetTime);
-                return json_encode(array('sunset' => $time));
-            }
-            break;
-
         case "sunrise":
-            if (isset($forecast->daily->data[0]->sunriseTime)){
-                $time = date('g:i A', $forecast->daily->data[0]->sunriseTime);
-                return json_encode(array('sunrise' => $time));
-            }
-            break;
+            $formattedTime = date("g:i A", $sunData[$content]);
+            return json_encode(array($content => $formattedTime));
 
         case "moonrise":
         case "moonset":
             $riseSet = str_replace("moon", "", $content);
             $event_time = trim($moonData->$riseSet["hh_mm"]);
+            
+            // sometimes there is no event today so this will be empty
             if ($event_time !== ""){
                 $time = get_formatted_time($event_time);
                 $content = (string) $content;

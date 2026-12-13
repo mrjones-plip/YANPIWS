@@ -18,6 +18,10 @@ showing local time and weather:
     <summary>Large Clock</summary>
     <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/big.clock.png?" />
 </details>
+<details>
+    <summary>Weather and Picture</summary>
+    <img src="https://raw.githubusercontent.com/mrjones-plip/YANPIWS/refs/heads/picture-feature/images/weather-picture.small.png?" />
+</details>
 
 ## Overview
 
@@ -394,3 +398,11 @@ better handle empty config file
 * 0.3 - Mar 23, 2017 - forecast if you have a darksky API
 * 0.2 - Mar 23, 2017 - reading CSV, super basic HTML output
 * 0.1 - Mar 22, 2017 - parsing data, writing to CSV, crude readme, no html output
+
+
+## Licenses
+
+* This project is MIT
+* Sunset photo [the screenshot](./images/weather-picture-small.jpg) is by [fdecomite](https://flickr.com/photos/fdecomite/6341098158/in/photolist-pqEPBb-nXYPQk-rtzhRq-r2m8Ye-d5VQnd-bsqCRo-23nSK4k-9rDNah-oSn6z9-fPy6Sx-eFp66e-8YgHaC-bbJzGR-dWdbwA-dzp1D8-22nWaUo-aEkMyA-od8yyX-apPWHB-d5THbj-5dgTxP-d5TqoA-f7AETL-ATmNNA-aGTXUe-9A1Lzh-aLgN78-UDTNFP-dt9Eut-bRuGA8-6eqgVD-s2LUrY-cuvkNb-aAiFss-borHh6-7YZME6-rzfpDp-8fD5dS-9BzhLc-wnyA99-Q7od9k-SXsdrX-ab586g-nL69Ak-bos1yP-9AHusp-bpFzCP-nkg5q5-bCrr6z) is CC BY 2.0
+* [Moonriset](https://github.com/JiriJozif/moonriset/) is [MIT](license.txt]
+* [php-moon-phase](https://github.com/BitAndBlack/php-moon-phase) is [MIT](license.txt]
