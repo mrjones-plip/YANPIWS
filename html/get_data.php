@@ -698,17 +698,19 @@ function get_formatted_date($raw, $format = 'G:i'){
  */
 function fetch_json($content, $animate = null, $tempID = null){
     global $YANPIWS;
-    $time = date('g:i A', time());
+    $dtz = new DateTimeZone($YANPIWS['timezone']);
+    $timeRaw = time();
+    $timeObj = new DateTime();
+    $time = date('g:i A', $timeRaw);
     $forecast = fetchRemoteApiDataAndSave('weather');
     $moonData = new Moonriset(
             $YANPIWS['lat'],
             $YANPIWS['lon'], 
             $YANPIWS['timezone']
         ); 
-    $dtz = new DateTimeZone($YANPIWS['timezone']);
     $moonPhaseObj = new MoonPhase(new DateTime('now', $dtz), $dtz);
     $sunData = date_sun_info(
-            time(), 
+            $timeRaw, 
             $YANPIWS['lat'],
             $YANPIWS['lon'], 
         );
@@ -762,8 +764,21 @@ function fetch_json($content, $animate = null, $tempID = null){
             
             $moonPhase = 360 - floor($moonPhaseObj->getPhase() * 360);
             
-            $nextNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
-            $nextFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
+            $thisPhaseNew = $moonPhaseObj->getPhaseNewMoonDateTime();
+            $nextPhaseNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
+            $thisPhaseFull = $moonPhaseObj->getPhaseFullMoonDateTime();
+            $nextPhaseFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
+            
+            if($thisPhaseNew > $timeObj){
+                $nextNew = $thisPhaseNew;
+            } else {
+                $nextNew = $nextPhaseNew;
+            }
+            if($thisPhaseFull > $time){
+                $nextFull = $thisPhaseFull;
+            } else {
+                $nextFull = $nextPhaseFull;
+            }
             
             $lumen = $moonPhaseObj->getIllumination();
             $earthdist = number_format($moonPhaseObj->getDistance(), 2);
@@ -798,13 +813,13 @@ function fetch_json($content, $animate = null, $tempID = null){
             return json_encode($result);
 
         case "date":
-            return json_encode(array('date' => date('D M j', time())));
+            return json_encode(array('date' => date('D M j', $timeRaw)));
 
         case "time":
             return json_encode(array('time' => $time));
 
         case "datetime":
-            return json_encode(array('date' => date('D M j', time()), 'time' => $time));
+            return json_encode(array('date' => date('D M j', $timeRaw), 'time' => $time));
 
         case "temp":
             if (isset($YANPIWS['labels'][$tempID])){
