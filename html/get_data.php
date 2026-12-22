@@ -779,8 +779,6 @@ function fetch_json($content, $animate = null, $tempID = null){
             } else {
                 $nextFull = $nextPhaseFull;
             }
-//            $nextNew = $moonPhaseObj->getPhaseNextNewMoonDateTime();
-//            $nextFull = $moonPhaseObj->getPhaseNextFullMoonDateTime();
             
             $lumen = $moonPhaseObj->getIllumination();
             $earthdist = number_format($moonPhaseObj->getDistance(), 2);
