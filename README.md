@@ -326,6 +326,8 @@ Use your IDE of choice to edit and point your browser at ``localhost:8000``
 PRs and Issues welcome!
 
 ## Version History
+* 0.14.1 - Dec 21 2026
+  * Fix new/full Moon date bug in #131
 * 0.14.0 - Dec 13 2026
   * adds a feature to show pictures from the `./data/pics` directory. closes #124 
   * removes external dependency on moon API provider, uses local library(ies) instead. closes #128
